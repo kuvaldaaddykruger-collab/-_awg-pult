@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AWG Пульт</string>
+    <string name="shortcut_on_short">AWG: Включить VPN</string>
+    <string name="shortcut_on_long">AWG: Включить VPN</string>
+    <string name="shortcut_off_short">AWG: Выключить VPN</string>
+    <string name="shortcut_off_long">AWG: Выключить VPN</string>
+</resources>

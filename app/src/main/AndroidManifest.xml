@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.kuvalda.awgpult"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk
+        android:minSdkVersion="26"
+        android:targetSdkVersion="34" />
+
+    <!-- Официальное разрешение на управление туннелями AmneziaWG -->
+    <uses-permission android:name="org.amnezia.awg.permission.CONTROL_TUNNELS" />
+
+    <!-- Видимость пакета AmneziaWG для Android 11+ / Android 15+ -->
+    <queries>
+        <package android:name="org.amnezia.awg" />
+    </queries>
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_launcher"
+        android:allowBackup="true">
+
+        <!-- Главное окно настройки имени туннеля и выдачи разрешения -->
+        <activity
+            android:name=".SetupActivity"
+            android:label="@string/app_name"
+            android:exported="true"
+            android:theme="@android:style/Theme.DeviceDefault">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- Невидимое действие для Сценариев Samsung: ВКЛЮЧИТЬ VPN -->
+        <activity
+            android:name=".UpActivity"
+            android:label="@string/shortcut_on_short"
+            android:icon="@drawable/ic_vpn_on"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:showWhenLocked="true"
+            android:turnScreenOn="false">
+            <intent-filter>
+                <action android:name="com.kuvalda.awgpult.ACTION_VPN_ON" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Невидимое действие для Сценариев Samsung: ВЫКЛЮЧИТЬ VPN -->
+        <activity
+            android:name=".DownActivity"
+            android:label="@string/shortcut_off_short"
+            android:icon="@drawable/ic_vpn_off"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:showWhenLocked="true"
+            android:turnScreenOn="false">
+            <intent-filter>
+                <action android:name="com.kuvalda.awgpult.ACTION_VPN_OFF" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>

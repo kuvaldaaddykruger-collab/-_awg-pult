@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="awg_vpn_off"
+        android:enabled="true"
+        android:icon="@drawable/ic_vpn_off"
+        android:shortcutShortLabel="@string/shortcut_off_short"
+        android:shortcutLongLabel="@string/shortcut_off_long">
+        <intent
+            android:action="com.kuvalda.awgpult.ACTION_VPN_OFF"
+            android:targetPackage="com.kuvalda.awgpult"
+            android:targetClass="com.kuvalda.awgpult.DownActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="awg_vpn_on"
+        android:enabled="true"
+        android:icon="@drawable/ic_vpn_on"
+        android:shortcutShortLabel="@string/shortcut_on_short"
+        android:shortcutLongLabel="@string/shortcut_on_long">
+        <intent
+            android:action="com.kuvalda.awgpult.ACTION_VPN_ON"
+            android:targetPackage="com.kuvalda.awgpult"
+            android:targetClass="com.kuvalda.awgpult.UpActivity" />
+    </shortcut>
+</shortcuts>
